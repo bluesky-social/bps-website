@@ -1,0 +1,291 @@
+/* Ecosystem stats (/docs/ecosystem-stats). Chart colors are local tokens: one series
+ * hue validated against both page surfaces, used only for marks, never text. */
+
+.block,
+.chart,
+.cards,
+.placeholder,
+.mock {
+  --eco-series: #257de0;
+  --eco-grid: var(--bps-rule-light);
+  --eco-surface: var(--bps-paper-light);
+  --eco-crosshair: var(--ifm-color-emphasis-500);
+  --eco-ring: var(--ifm-color-emphasis-200);
+}
+:global([data-theme='dark']) :is(.block, .chart, .cards, .placeholder, .mock) {
+  --eco-series: #338ced;
+  --eco-grid: var(--bps-rule);
+  --eco-surface: #0d1117;
+}
+
+.block {
+  margin: 1.5rem 0;
+}
+
+.placeholder {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--eco-ring);
+  border-radius: var(--bps-radius-xl);
+  font-size: var(--bps-text-base);
+  color: var(--ifm-color-emphasis-600);
+}
+
+.mock {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(146, 64, 14, 0.15);
+  border-radius: var(--bps-radius-xl);
+  background: #fffbeb;
+  color: #78350f;
+  font-size: var(--bps-text-base);
+}
+:global([data-theme='dark']) .mock {
+  border-color: rgba(251, 191, 36, 0.2);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fde68a;
+}
+
+/* ---- headline number ---- */
+.caption {
+  font-size: var(--bps-text-base);
+  color: var(--ifm-color-emphasis-700);
+}
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
+}
+.bigNumber {
+  font-size: 3rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ifm-heading-color);
+  font-variant-numeric: tabular-nums;
+}
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--bps-text-base);
+  font-weight: 500;
+  color: var(--ifm-color-emphasis-600);
+}
+.deltaUp {
+  color: var(--bps-success);
+}
+:global([data-theme='dark']) .deltaUp {
+  color: var(--bps-success-dark);
+}
+.deltaPeriod {
+  font-weight: 400;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* ---- threshold slider ---- */
+.slider {
+  margin-top: 1.5rem;
+}
+.sliderLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bps-space-lg);
+  font-size: var(--bps-text-base);
+  color: var(--ifm-color-emphasis-700);
+}
+.sliderLabel strong {
+  color: var(--ifm-heading-color);
+}
+.slider input {
+  width: 100%;
+  margin-top: var(--bps-space-sm);
+  accent-color: var(--ifm-color-primary);
+}
+.sliderEnds {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--bps-space-2xs);
+  font-size: var(--bps-text-xs);
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* ---- segmented controls ---- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bps-space-lg);
+  margin: 1.5rem 0 1rem;
+}
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--eco-ring);
+  border-radius: 999px;
+}
+.segment {
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: var(--bps-text-base);
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.segment:hover {
+  color: var(--ifm-heading-color);
+}
+.segmentOn,
+.segmentOn:hover {
+  background: var(--ifm-font-color-base);
+  color: var(--ifm-background-color);
+}
+
+/* ---- chart ---- */
+.chart {
+  position: relative;
+  margin: 0;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+.axes {
+  fill: var(--ifm-color-emphasis-600);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 10;
+  transform: translateX(-50%);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--eco-ring);
+  border-radius: var(--bps-radius-lg);
+  background: var(--ifm-background-surface-color, #fff);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-size: var(--bps-text-xs);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tooltipDate {
+  color: var(--ifm-color-emphasis-600);
+}
+.tooltipValue {
+  font-weight: 600;
+  color: var(--ifm-heading-color);
+}
+
+/* ---- data table ---- */
+.table {
+  margin-top: var(--bps-space-sm);
+  font-size: var(--bps-text-base);
+}
+.table summary {
+  cursor: pointer;
+  color: var(--ifm-color-emphasis-600);
+}
+.table summary:hover {
+  color: var(--ifm-color-emphasis-800);
+}
+.tableScroll {
+  max-height: 16rem;
+  margin-top: var(--bps-space-sm);
+  overflow-y: auto;
+  border: 1px solid var(--eco-ring);
+  border-radius: var(--bps-radius-lg);
+}
+.tableScroll table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: var(--bps-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.tableScroll th,
+.tableScroll td {
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-top: 1px solid var(--eco-ring);
+}
+.tableScroll thead th {
+  position: sticky;
+  top: 0;
+  border-top: 0;
+  background: var(--ifm-color-emphasis-100);
+  font-weight: 500;
+  text-align: left;
+}
+.tableScroll tr {
+  background: none;
+}
+.tableScroll .num {
+  text-align: right;
+}
+.tableScroll thead .num::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---- community stats cards ---- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--bps-space-lg);
+  margin: 1.25rem 0;
+}
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bps-space-sm);
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--bps-radius-lg);
+  background: var(--ifm-background-color);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--ifm-color-primary) 16%, transparent);
+  text-decoration: none;
+}
+.cardTitle {
+  font-size: 0.95rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  color: var(--ifm-heading-color);
+}
+.cardBy,
+.cardHost {
+  font-size: var(--bps-text-xs);
+  color: var(--ifm-color-emphasis-600);
+}
+.cardBody {
+  margin: 0;
+  font-size: var(--bps-text-md);
+  line-height: 1.45;
+  color: var(--ifm-color-emphasis-700);
+}
+.cardHost {
+  margin-top: auto;
+}
+
+.updated {
+  font-size: var(--bps-text-base);
+  color: var(--ifm-color-emphasis-600);
+}
