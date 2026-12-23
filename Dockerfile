@@ -29,6 +29,10 @@ COPY . .
 ARG BPS_PUBLIC_API_ORIGIN
 ARG BPS_SPACES_PDS_URL
 ARG ENDPOINTS_URL
+# Optional: the public URL of the ecosystem stats snapshot on R2. Without it
+# /docs/ecosystem-stats shows mock data. The data itself is fetched at runtime, so
+# only changing this URL needs a rebuild. See scripts/ecosystem-stats.md.
+ARG ECOSYSTEM_SNAPSHOT_URL
 RUN if [ -z "$BPS_PUBLIC_API_ORIGIN" ]; then \
       echo "ERROR: --build-arg BPS_PUBLIC_API_ORIGIN=https://... is required." >&2; \
       echo "       It is baked into the static build; there is no runtime override." >&2; \

@@ -80,6 +80,9 @@ const sidebars = {
     // A few related docs are nested under a parent doc to keep the top level
     // to ~9-10 items. The category links to the parent doc itself.
     { type: 'category', label: 'API Hosts and Auth', link: { type: 'doc', id: 'api-directory' }, items: ['rate-limits', 'resolving-identities', 'entryway', 'oauth-client']},
+    // Ecosystem stats: active Atmosphere apps and the accounts using them,
+    // from Bluesky's OAuth sign-in data. See scripts/ecosystem-stats.md.
+    'ecosystem-stats',
     'developer-guidelines',
   ],
 

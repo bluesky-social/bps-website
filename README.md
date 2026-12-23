@@ -20,7 +20,7 @@ Three things that used to live on this site now live elsewhere:
 - `lexicons/` — Lexicon schemas for the account server's API, compiled into `src/lexicons/` by `npm run lex:build`
 - `server/` — the backend for the authenticated account section of the site (Node + Express + Postgres). It has its own [README](server/README.md) and is deployed separately from the static site.
 - `deploy/` — deployment configuration that is not applied by anything in this repo; currently the draft nginx config for the docs.bsky.app redirect
-- `scripts/` — build-adjacent tooling: `check-build.mjs` (assertions `make test` runs against `./build`) and `inject-standard-site.mjs` (Standard.site tags, run by the UI image build)
+- `scripts/` — build-adjacent tooling: `check-build.mjs` (assertions `make test` runs against `./build`) and `inject-standard-site.mjs` (Standard.site tags, run by the UI image build), plus the mock data for `/docs/ecosystem-stats`; see [scripts/ecosystem-stats.md](scripts/ecosystem-stats.md)
 
 ## Building the docs
 

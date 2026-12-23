@@ -1,0 +1,48 @@
+---
+title: Ecosystem Stats
+description: How many Atmosphere apps people are using, updated daily
+---
+
+import {
+  MockDataNotice,
+  ActiveApps,
+  AppAccounts,
+  CommunityStats,
+  UpdatedAt,
+} from '@site/src/components/Ecosystem';
+
+# Ecosystem Stats
+
+Every app in the Atmosphere shares one network of people and data, so each new app makes the network more useful for the next one. This page tracks how many Atmosphere apps people are using with their accounts, and how many people are using them.
+
+:::note
+These stats come from Bluesky's own infrastructure. They **only count accounts hosted on Bluesky PDSes**, so they miss as many as 5% of accounts in the Atmosphere. They also **don't count the Bluesky app**: these stats come from OAuth sign-ins, and the Bluesky app doesn't use OAuth.
+:::
+
+<MockDataNotice />
+
+## Active Atmosphere apps
+
+An Atmosphere app counts as active when people sign in to it with their accounts. You choose how much use counts: slide the threshold up to see only apps with a substantial user base.
+
+<ActiveApps />
+
+## Accounts using Atmosphere apps
+
+How many people signed in to at least one Atmosphere app each week, whichever apps they chose.
+
+<AppAccounts />
+
+## More stats from the community
+
+Because the network is open, anyone can measure it. These community-run projects track much more than we do here:
+
+<CommunityStats />
+
+## Methodology
+
+<UpdatedAt />
+
+- **Atmosphere apps** are OAuth clients, grouped by the client's registered domain, so an app's web and mobile versions count once. That includes social apps, publishing and scheduling tools, and integrations: anything people sign in to with their atproto account. Local development clients aren't counted.
+- **Active apps.** An app is active on a given day or week if at least the chosen number of distinct accounts signed in to it.
+- **Accounts using Atmosphere apps** counts distinct accounts that signed in to at least one app during the week (Monday to Sunday).

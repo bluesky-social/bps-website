@@ -427,6 +427,10 @@ const config = {
     apiOrigin: process.env.BPS_PUBLIC_API_ORIGIN || 'http://127.0.0.1:8080',
     spacesPdsUrl:
       process.env.BPS_SPACES_PDS_URL?.replace(/\/+$/, '') || null,
+    // Public URL of the snapshot the ecosystem stats job publishes to R2; the
+    // /docs/ecosystem-stats page fetches it in the browser. Unset, the page shows
+    // mock data. See scripts/ecosystem-stats.md.
+    ecosystemSnapshotUrl: process.env.ECOSYSTEM_SNAPSHOT_URL || null,
   },
   presets: [
     [

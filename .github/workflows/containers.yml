@@ -32,6 +32,7 @@ jobs:
               BPS_PUBLIC_API_ORIGIN=${{ vars.BPS_PUBLIC_API_ORIGIN }}
               BPS_SPACES_PDS_URL=${{ vars.BPS_SPACES_PDS_URL }}
               ENDPOINTS_URL=${{ vars.ENDPOINTS_URL }}
+              ECOSYSTEM_SNAPSHOT_URL=${{ vars.ECOSYSTEM_SNAPSHOT_URL }}
           - service: bps-website-api
             file: ./server/Dockerfile
             build_args: ""
@@ -68,6 +69,7 @@ jobs:
               BPS_PUBLIC_API_ORIGIN=${{ vars.BPS_PUBLIC_API_ORIGIN }}
               BPS_SPACES_PDS_URL=${{ vars.BPS_SPACES_PDS_URL }}
               ENDPOINTS_URL=${{ vars.ENDPOINTS_URL }}
+              ECOSYSTEM_SNAPSHOT_URL=${{ vars.ECOSYSTEM_SNAPSHOT_URL }}
           - service: bps-website-api
             file: ./server/Dockerfile
             build_args: ""
