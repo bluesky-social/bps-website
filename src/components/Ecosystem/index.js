@@ -129,6 +129,13 @@ function Headline({ caption, value, from }) {
   )
 }
 
+// Each range is offered once the history is longer than `minDays`.
+const RANGES = [
+  { value: '90', label: '3 months', minDays: 0 },
+  { value: '365', label: '1 year', minDays: 90 },
+  { value: 'all', label: 'All', minDays: 365 },
+]
+
 export function ActiveApps() {
   const [grain, setGrain] = useState('weekly')
   const [range, setRange] = useState('365')
@@ -144,7 +151,12 @@ export function ActiveApps() {
         const latest = weekly[weekly.length - 1]
         const source = grain === 'daily' ? atThreshold(s.activeApps.daily, at) : weekly
         const perPoint = grain === 'daily' ? 1 : 7
-        const visible = range === 'all' ? source : lastN(source, Math.ceil(Number(range) / perPoint))
+        // Offer only ranges the history covers, so no two buttons show the
+        // same chart. A range the reader picked that isn't offered falls back
+        // to the longest one that is.
+        const ranges = RANGES.filter((r) => r.minDays < source.length * perPoint)
+        const shown = ranges.some((r) => r.value === range) ? range : ranges[ranges.length - 1].value
+        const visible = shown === 'all' ? source : lastN(source, Math.ceil(Number(shown) / perPoint))
         return (
           <div className={styles.block}>
             <Headline
@@ -163,16 +175,9 @@ export function ActiveApps() {
                   { value: 'daily', label: 'Daily' },
                 ]}
               />
-              <Segmented
-                label="Time range"
-                value={range}
-                onChange={setRange}
-                options={[
-                  { value: '90', label: '3 months' },
-                  { value: '365', label: '1 year' },
-                  { value: 'all', label: 'All' },
-                ]}
-              />
+              {ranges.length > 1 && (
+                <Segmented label="Time range" value={shown} onChange={setRange} options={ranges} />
+              )}
             </div>
             <LineChart
               data={visible}

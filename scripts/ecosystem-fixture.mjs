@@ -53,7 +53,7 @@ function series(n, step, from, to, { amp = 0.03, weekly = 0 } = {}) {
   return out
 }
 
-// Same thresholds as scripts/ecosystem-snapshot.mjs. Each threshold keeps
+// Same thresholds as the published snapshot. Each threshold keeps
 // roughly this share of the apps at threshold 1 (shape taken from real data).
 const THRESHOLDS = [1, 2, 3, 5, 10, 25, 50, 100, 250, 500, 1000]
 const SHARE = [1, 0.45, 0.32, 0.24, 0.15, 0.1, 0.072, 0.052, 0.034, 0.024, 0.016]

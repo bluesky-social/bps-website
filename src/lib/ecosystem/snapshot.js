@@ -1,7 +1,8 @@
 /**
- * The ecosystem stats snapshot: the one JSON document the scheduled stats job
- * (scripts/ecosystem-snapshot.mjs) writes to R2 and the /docs/ecosystem-stats page
- * reads. See scripts/ecosystem-stats.md.
+ * The ecosystem stats snapshot: the one JSON document the stats job publishes
+ * to R2 and the /docs/ecosystem-stats page reads. The job is maintained outside
+ * this repo, so this shape is the contract between the two: change both
+ * together. See scripts/ecosystem-stats.md.
  *
  * Privacy contract: nothing here identifies an app or gives one app's usage.
  * Every number is an aggregate across apps, and active-app counts use a short,
